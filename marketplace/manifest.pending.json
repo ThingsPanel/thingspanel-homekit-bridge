@@ -1,0 +1,49 @@
+{
+  "category": "northbound",
+  "plugin_id": "homekit-bridge",
+  "version": "0.1.0",
+  "name": "Apple 家庭桥接（HomeKit Bridge）",
+  "summary": "将 ThingsPanel 选定设备映射到 Apple 家庭，支持局域网开关、灯光亮度及温湿度显示。Linux 独立 companion 手工部署，非 Agent 一键安装；实机 iPhone 待现场验证。",
+  "repository_url": "https://github.com/ThingsPanel/thingspanel-homekit-bridge",
+  "documentation_url": "https://github.com/ThingsPanel/thingspanel-homekit-bridge/blob/main/README.md",
+  "license": "Apache-2.0",
+  "changelog": "首次候选发布，实际 CE 1.4.10 模拟链路与独立 Linux 容器经测试；实机 iPhone 及 Siri 待现场验证。",
+  "content": {
+    "use_cases": [
+      "在同一可信局域网使用 Apple 家庭查看和控制 ThingsPanel 设备",
+      "读取温湿度传感器并显示在 Apple 家庭",
+      "独立服务重建后继续使用原有配对"
+    ],
+    "prerequisites": [
+      "ThingsPanel CE 1.4.10 实际 ingress_v1 MQTT 与设备持续新鲜上报；准备同租户测试设备",
+      "独立 Linux 运行环境与明确 RFC1918 局域网 IPv4；使用已验证的镜像摘要、私有配置与持久状态",
+      "租户 API Key 仅保存在独立 broker；准备可信平台 HTTPS 与独立 mTLS 证书",
+      "初次配对使用同一非来宾局域网的 iPhone 或 iPad；实机与 Siri 尚未验收"
+    ],
+    "setup_steps": [
+      "选择同租户设备，确认真实遥测字段、命令与独立状态回读。填写 broker/bridge 示例配置。",
+      "准备两个独立低权限账号或 Docker 容器，使角色配置与密钥互不可见；持久保留 bridge 状态目录。",
+      "按独立 Linux 部署文档启动 broker，再启动 bridge。不使用 Agent 一键安装；只开放指定 LAN 端口。",
+      "用短期一次性配对许可启动配对窗口；在 Apple 家庭添加配件并输入私密配对码。",
+      "验证开关和灯光控制以实际命令回执及新遥测为准；温湿度只读。"
+    ],
+    "faq": [
+      {
+        "question": "为什么不能直接在 Agent 里安装？",
+        "answer": "桥接需可信 LAN 的 Bonjour 和持久配对状态，以及相互隔离的两个进程。当前仅支持独立 Linux 手工部署；不要把镜像作为 stock Agent 的一键插件。"
+      },
+      {
+        "question": "Apple 家庭搜不到配件？",
+        "answer": "确认手机与服务器同一非来宾局域网、服务器绑定正确 IPv4、Bonjour 可达且配对窗口已明确开放。Mac 不能替代首次配对。"
+      },
+      {
+        "question": "设备显示无响应？",
+        "answer": "核对真实上报时间与设备标识，遥测须连续新鲜；控制失败不可自动重复发送。"
+      },
+      {
+        "question": "重装之后是否需要重配？",
+        "answer": "保持原持久状态、master key、AID、设备映射及显式权限，原配对可以保留。若丢失或撤销不确定，隔离旧桥并由所有者重新授权。"
+      }
+    ]
+  }
+}
