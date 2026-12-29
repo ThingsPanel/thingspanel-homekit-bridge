@@ -39,3 +39,8 @@ Ubuntu 24.04 amd64、systemd、Python 3.12、OpenSSL；与 ThingsPanel 处于同
 - 用户安排后续现场 iPhone/真实设备验收；没有苹果认证或实机结果。Docker 单独手动部署见 `container/README.md`，未测试时不承诺可安装。
 - [Docker 独立双容器测试](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52462624346) 通过：非root分离容器、只读根文件系统、无cap、独立虚拟LAN配对/读写及容器重建旧配对。镜像本地 build ID 不等于注册表发布摘要；待 GHCR 推送后验证真实可拉取摘要。
 - [ARM64 原生 Docker CI](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52463786072) 通过：同样的独立网络发现、加密配对/控制和重建；AMD64/ARM64各自锁定依赖和基础镜像。已通过的模拟不代表真实 iPhone 实机。下载镜像以实际资源中心固定 digest 为准，未产生 registry 摘要前不填造。
+
+## 已发布版本 0.1.0
+
+[ThingsPanel 资源中心](https://r.thingspanel.cn/marketplace/plugins/northbound/homekit-bridge) 审核已通过，免费 Apache-2.0，原生 AMD64/ARM64 镜像分别实际构建测试，公开 multiarch manifest 已匿名校验。配置 `HOMEKIT_BRIDGE_IMAGE=ghcr.io/thingspanel/thingspanel-homekit-bridge@sha256:2d2a084391474af27c8ba23ce1b3aea5c7997c176736728040183b55c0c7cebf`。
+[离线安装评审包](https://github.com/ThingsPanel/thingspanel-homekit-bridge/releases/tag/v0.1.0-rc.1) （amd64）SHA256 `dbbb4ba4a12768899ac021455d6a1ff430519467c750abe2ebbfbd2f4388df38`。使用手工 Linux companion 部署，不使用 Agent 一键安装；iPhone 和实际设备留待现场验收。不要将购买、安装或审核状态理解为 Apple 认证。

@@ -1,0 +1,17 @@
+{
+  "plugin_id": "homekit-bridge",
+  "version": "0.1.0",
+  "category": "northbound",
+  "receipt_id": "543ec3c2-4840-475a-88ab-3523baf26fe3",
+  "status": "approved",
+  "submitted_at": "2026-12-29T06:46:43.720739Z",
+  "reviewed_at": "2026-12-29T06:46:44.399091Z",
+  "image": "ghcr.io/thingspanel/thingspanel-homekit-bridge@sha256:2d2a084391474af27c8ba23ce1b3aea5c7997c176736728040183b55c0c7cebf",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "cover_sha256": "38b55aa50da5eca3c81561416bfcf6b0bb77887972f69619cc2d3fb116aacac0",
+  "physical_iphone_tested": false,
+  "ce_agent_one_click_install": false
+}
